@@ -195,3 +195,5 @@ scripts/summarize_paper.py
 paper_updated.tex
 
 bash_scripts/benchmark/uav_slam/
+
+/third_party/depth-anything-3/

@@ -4,7 +4,7 @@ Run commands from the repository root after `python -m pip install -e .`. `scrip
 
 ## Models and checkpoints
 
-Pi3, Pi3X, and VGGT wrapper implementations are in `mapanything/models/external/`. Install any additional dependencies required by the selected model. For DA3, install `python -m pip install -e third_party/depth-anything-3` after the main environment.
+Pi3, Pi3X, and VGGT wrapper implementations are in `mapanything/models/external/`. Install any additional dependencies required by the selected model. For DA3, install `python -m pip install ".[da3]"` after the main environment. This optional dependency installs the official [Depth Anything 3 source](https://github.com/ByteDance-Seed/Depth-Anything-3/tree/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4) at the revision pinned in `pyproject.toml`.
 
 Use `--base-model /absolute/path` to override the local pretrained model directory for external models, and `--checkpoint /absolute/path/checkpoint.pth` for adapted state dictionaries. MapAnything uses `--checkpoint`. Inspect each model YAML and the method registry for the expected architecture, task, and weights. Download adapted Pi3, Pi3X, MapAnything, and VGGT weights from [UAVFF3D checkpoints](https://pan.baidu.com/s/1YlC9wrcAUJ8b4KaPTwA3wQ?pwd=1234), extraction code `1234`. Adapted presets otherwise reference the historical training paths under `$EXPERIMENTS_ROOT/mapanything/uav_training/`; these names are retained for compatibility. An upstream pretrained checkpoint is not a replacement for an adapted checkpoint.
 
