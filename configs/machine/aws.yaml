@@ -1,0 +1,15 @@
+defaults:
+  - default
+
+# Retained config name for compatibility with paper launchers.
+root_data_dir: ${oc.env:DATA_ROOT,./data}
+mapanything_dataset_metadata_dir: ${oc.env:METADATA_ROOT,${machine.root_data_dir}/metadata}
+root_pretrained_checkpoints_dir: ${oc.env:CHECKPOINTS_ROOT,./checkpoints}
+root_experiments_dir: ${oc.env:EXPERIMENTS_ROOT,./experiments}
+root_uniception_pretrained_checkpoints_dir: ${oc.env:UNICEPTION_CHECKPOINTS_ROOT,./uniception_checkpoints}
+external_benchmark_data_root_data_dir: ${oc.env:EXTERNAL_DATA_ROOT,${machine.root_data_dir}/rmvd_mvs_benchmark/rmvd_test_data}
+
+torch_hub_disable_download: ${oc.env:TORCH_HUB_DISABLE_DOWNLOAD,false}
+torch_hub_dir: ${machine.root_pretrained_checkpoints_dir}/torch_cache/hub
+# Set LOCAL_DINO_REPO only when using a pre-downloaded DINOv2 checkout.
+local_dino_repo: ${oc.env:LOCAL_DINO_REPO,null}

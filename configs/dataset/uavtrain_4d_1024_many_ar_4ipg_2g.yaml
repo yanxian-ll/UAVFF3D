@@ -1,0 +1,36 @@
+# Standalone PriorDepth dataset config. Its dataset mixture and sampling ratios
+# follow uavtrain_6d_224_many_ar_16ipg_2g.yaml, but it does not inherit that
+# config and uses high-resolution targets with a long side around 1024.
+defaults:
+  - default
+
+num_views: 4
+
+train:
+  variable_num_views: true
+  use_hfov_balanced_sampling: true
+
+# BaseDataset interprets every tuple as (W, H). The frozen Pi3X wrapper creates
+# its separate low-resolution input internally.
+resolution_train: ${dataset.resolution_options.priordepth_1024_many_ar}
+
+# Per-dataset validation resolutions required by the referenced dataset configs.
+resolution_val_blendedmvs: ${dataset.resolution_options.priordepth_1024_1_33_ar}
+resolution_val_a3dreal: ${dataset.resolution_options.priordepth_1024_1_33_ar}
+resolution_val_a3dsynl: ${dataset.resolution_options.priordepth_1024_1_33_ar}
+resolution_val_a3dsyns: ${dataset.resolution_options.priordepth_1024_1_33_ar}
+resolution_val_usegeo: ${dataset.resolution_options.priordepth_1024_1_33_ar}
+resolution_val_urbanscene3d: ${dataset.resolution_options.priordepth_1024_1_33_ar}
+resolution_val_enrich: ${dataset.resolution_options.priordepth_1024_1_33_ar}
+
+# Dataset mixture and weights follow uavtrain_6d_224_many_ar_16ipg_2g.yaml.
+train_dataset:
+  "+ 20_000 @ ${dataset.a3dreal_wai.train.dataset_str}
+  + 20_000 @ ${dataset.a3dsynl_wai.train.dataset_str}
+  + 20_000 @ ${dataset.a3dsyns_wai.train.dataset_str}
+  + 20_000 @ ${dataset.blendedmvs_wai.train.dataset_str}"
+
+test_dataset:
+  "+ 100 @ ${dataset.usegeo_wai.val.dataset_str}
+  + 100 @ ${dataset.urbanscene3d_wai.val.dataset_str}
+  + 100 @ ${dataset.enrich_wai.val.dataset_str}"

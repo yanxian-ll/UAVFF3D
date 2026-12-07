@@ -1,0 +1,22 @@
+model:
+  input_dim: 6
+  embed_dim: 128
+  prototypes: 256
+views:
+  global_points: 8192
+  local_points: 2048
+  num_global: 2
+  num_local: 4
+  num_masked_global: 2
+  mask_ratio: 0.4
+loss:
+  sonata_weight: 1.0
+  frame_to_canonical_weight: 1.0
+  multiview_contrast_weight: 0.0
+  simc3d_position_weight: 0.0
+  lam3c_noise_weight: 0.0
+  lam3c_laplacian_weight: 0.0
+  temperature: 0.1
+  teacher_temperature: 0.05
+ema:
+  momentum: 0.996

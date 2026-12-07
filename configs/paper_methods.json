@@ -1,0 +1,229 @@
+{
+  "vggt": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/vggt/vggt.sh",
+    "overrides": [
+      "model=vggt",
+      "model.model_config.pretrained_model_name_or_path=${root_pretrained_checkpoints_dir}/vggt"
+    ]
+  },
+  "vggt_ft": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/vggt/vggt_ft.sh",
+    "overrides": [
+      "model=vggt",
+      "model.model_config.pretrained_model_name_or_path=${root_pretrained_checkpoints_dir}/vggt",
+      "model.pretrained=${root_experiments_dir}/mapanything/uav_training/vggt_finetuning_16v_6d_16ipg_2g/checkpoint-best.pth"
+    ]
+  },
+  "pi3": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/pi3/pi3.sh",
+    "overrides": [
+      "model=pi3",
+      "model.model_config.pretrained_model_name_or_path=${root_pretrained_checkpoints_dir}/pi3"
+    ]
+  },
+  "pi3_ft": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/pi3/pi3_ft.sh",
+    "overrides": [
+      "model=pi3",
+      "model.model_config.pretrained_model_name_or_path=${root_pretrained_checkpoints_dir}/pi3",
+      "model.pretrained=${root_experiments_dir}/mapanything/uav_training/pi3_finetuning_16v_6d_16ipg_2g/checkpoint-best.pth"
+    ]
+  },
+  "pi3_ft_public": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/pi3/pi3_ft_public.sh",
+    "overrides": [
+      "model=pi3",
+      "model.model_config.pretrained_model_name_or_path=${root_pretrained_checkpoints_dir}/pi3",
+      "model.pretrained=${root_experiments_dir}/mapanything/uav_training/pi3_finetuning_16v_6d_16ipg_2g_public/checkpoint-best.pth"
+    ]
+  },
+  "pi3_ft_a3dreal": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/pi3/pi3_ft_a3dreal.sh",
+    "overrides": [
+      "model=pi3",
+      "model.model_config.pretrained_model_name_or_path=${root_pretrained_checkpoints_dir}/pi3",
+      "model.pretrained=${root_experiments_dir}/mapanything/uav_training/pi3_finetuning_16v_6d_16ipg_2g_a3dreal/checkpoint-best.pth"
+    ]
+  },
+  "pi3_ft_a3dsyn": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/pi3/pi3_ft_a3dsyn.sh",
+    "overrides": [
+      "model=pi3",
+      "model.model_config.pretrained_model_name_or_path=${root_pretrained_checkpoints_dir}/pi3",
+      "model.pretrained=${root_experiments_dir}/mapanything/uav_training/pi3_finetuning_16v_6d_16ipg_2g_a3dsyn/checkpoint-best.pth"
+    ]
+  },
+  "mapa": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/mapa/mapa.sh",
+    "overrides": [
+      "model=mapanything",
+      "model/task=images_only",
+      "model.encoder.uses_torch_hub=false",
+      "model.pretrained=${root_pretrained_checkpoints_dir}/map-anything/map-anything.pth"
+    ]
+  },
+  "mapa_c": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/mapa/mapa_c.sh",
+    "overrides": [
+      "model=mapanything",
+      "model/task=calibrated_sfm",
+      "model.encoder.uses_torch_hub=false",
+      "model.pretrained=${root_pretrained_checkpoints_dir}/map-anything/map-anything.pth"
+    ]
+  },
+  "mapa_p": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/mapa/mapa_p.sh",
+    "overrides": [
+      "model=mapanything",
+      "model/task=posed_sfm",
+      "model.encoder.uses_torch_hub=false",
+      "model.pretrained=${root_pretrained_checkpoints_dir}/map-anything/map-anything.pth"
+    ]
+  },
+  "mapa_cp": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/mapa/mapa_cp.sh",
+    "overrides": [
+      "model=mapanything",
+      "model/task=mvs",
+      "model.encoder.uses_torch_hub=false",
+      "model.pretrained=${root_pretrained_checkpoints_dir}/map-anything/map-anything.pth"
+    ]
+  },
+  "mapa_ft": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/mapa/mapa_ft.sh",
+    "overrides": [
+      "model=mapanything",
+      "model/task=images_only",
+      "model.encoder.uses_torch_hub=false",
+      "model.pretrained=${root_experiments_dir}/mapanything/uav_training/mapa_finetuning_16v_6d_16ipg_2g_mvs/checkpoint-best.pth"
+    ]
+  },
+  "mapa_ft_public": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/mapa/mapa_ft_public.sh",
+    "overrides": [
+      "model=mapanything",
+      "model/task=images_only",
+      "model.encoder.uses_torch_hub=false",
+      "model.pretrained=${root_experiments_dir}/mapanything/uav_training/mapa_finetuning_16v_6d_16ipg_2g_mvs_public/checkpoint-best.pth"
+    ]
+  },
+  "mapa_ft_c": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/mapa/mapa_ft_c.sh",
+    "overrides": [
+      "model=mapanything",
+      "model/task=calibrated_sfm",
+      "model.encoder.uses_torch_hub=false",
+      "model.pretrained=${root_experiments_dir}/mapanything/uav_training/mapa_finetuning_16v_6d_16ipg_2g_mvs/checkpoint-best.pth"
+    ]
+  },
+  "mapa_ft_p": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/mapa/mapa_ft_p.sh",
+    "overrides": [
+      "model=mapanything",
+      "model/task=posed_sfm",
+      "model.encoder.uses_torch_hub=false",
+      "model.pretrained=${root_experiments_dir}/mapanything/uav_training/mapa_finetuning_16v_6d_16ipg_2g_mvs/checkpoint-best.pth"
+    ]
+  },
+  "mapa_ft_cp": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/mapa/mapa_ft_cp.sh",
+    "overrides": [
+      "model=mapanything",
+      "model/task=mvs",
+      "model.encoder.uses_torch_hub=false",
+      "model.pretrained=${root_experiments_dir}/mapanything/uav_training/mapa_finetuning_16v_6d_16ipg_2g_mvs/checkpoint-best.pth"
+    ]
+  },
+  "mapa_ft_a3dreal": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/mapa/mapa_ft_a3dreal.sh",
+    "overrides": [
+      "model=mapanything",
+      "model/task=images_only",
+      "model.encoder.uses_torch_hub=false",
+      "model.pretrained=${root_experiments_dir}/mapanything/uav_training/mapa_finetuning_16v_6d_16ipg_2g_mvs_a3dreal/checkpoint-best.pth"
+    ]
+  },
+  "mapa_ft_a3dsyn": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/mapa/mapa_ft_a3dsyn.sh",
+    "overrides": [
+      "model=mapanything",
+      "model/task=images_only",
+      "model.encoder.uses_torch_hub=false",
+      "model.pretrained=${root_experiments_dir}/mapanything/uav_training/mapa_finetuning_16v_6d_16ipg_2g_mvs_a3dsyn/checkpoint-best.pth"
+    ]
+  },
+  "pi3x": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/pi3x/pi3x.sh",
+    "overrides": [
+      "model=pi3x",
+      "model/task=images_only"
+    ]
+  },
+  "pi3x_c": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/pi3x/pi3x_c.sh",
+    "overrides": [
+      "model=pi3x",
+      "model/task=calibrated_sfm"
+    ]
+  },
+  "pi3x_p": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/pi3x/pi3x_p.sh",
+    "overrides": [
+      "model=pi3x",
+      "model/task=posed_sfm"
+    ]
+  },
+  "pi3x_cp": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/pi3x/pi3x_cp.sh",
+    "overrides": [
+      "model=pi3x",
+      "model/task=mvs"
+    ]
+  },
+  "pi3x_ft": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/pi3x/pi3x_ft.sh",
+    "overrides": [
+      "model=pi3x",
+      "model/task=images_only",
+      "model.pretrained=${root_experiments_dir}/mapanything/uav_training/pi3x_finetuning_16v_6d_16ipg_2g_mvs/checkpoint-best.pth"
+    ]
+  },
+  "pi3x_ft_c": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/pi3x/pi3x_ft_c.sh",
+    "overrides": [
+      "model=pi3x",
+      "model/task=calibrated_sfm",
+      "model.pretrained=${root_experiments_dir}/mapanything/uav_training/pi3x_finetuning_16v_6d_16ipg_2g_mvs/checkpoint-best.pth"
+    ]
+  },
+  "pi3x_ft_p": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/pi3x/pi3x_ft_p.sh",
+    "overrides": [
+      "model=pi3x",
+      "model/task=posed_sfm",
+      "model.pretrained=${root_experiments_dir}/mapanything/uav_training/pi3x_finetuning_16v_6d_16ipg_2g_mvs/checkpoint-best.pth"
+    ]
+  },
+  "pi3x_ft_cp": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/pi3x/pi3x_ft_cp.sh",
+    "overrides": [
+      "model=pi3x",
+      "model/task=mvs",
+      "model.pretrained=${root_experiments_dir}/mapanything/uav_training/pi3x_finetuning_16v_6d_16ipg_2g_mvs/checkpoint-best.pth"
+    ]
+  },
+  "da3": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/da3/da3.sh",
+    "overrides": [
+      "model=da3",
+      "model/task=images_only"
+    ]
+  },
+  "da3_cp": {
+    "script": "bash_scripts/benchmark/uav_dense_n_view/da3/da3_cp.sh",
+    "overrides": [
+      "model=da3",
+      "model/task=mvs"
+    ]
+  }
+}

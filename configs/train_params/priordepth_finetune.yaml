@@ -1,0 +1,34 @@
+defaults:
+  - default
+
+lr: 5.0e-6
+min_lr: 5.0e-8
+warmup_epochs: 1
+epochs: 10
+accum_iter: 4
+max_num_of_imgs_per_gpu: 4
+keep_freq: 2
+eval_freq: 1
+resume: true
+amp: 1
+amp_dtype: "bf16"
+scale_loss_by_num_views: false
+
+# The wrapper has already set requires_grad=False on Pi3X and the coarse
+# PriorDepth branch. This group contains the conditioned fine model only.
+warn_not_in_submodule: true
+submodule_configs:
+  priordepth.model:
+    lr: ${train_params.lr}
+    min_lr: ${train_params.min_lr}
+    warmup_epochs: ${train_params.warmup_epochs}
+    weight_decay: ${train_params.weight_decay}
+    schedule_type: ${train_params.schedule_type}
+  # Prior Depth Anything uses a 10x decoder LR (5e-5) while its DAv2 encoder
+  # is fine-tuned at the 5e-6 base rate.
+  priordepth.model.depth_head:
+    lr: 5.0e-5
+    min_lr: 5.0e-7
+    warmup_epochs: ${train_params.warmup_epochs}
+    weight_decay: ${train_params.weight_decay}
+    schedule_type: ${train_params.schedule_type}

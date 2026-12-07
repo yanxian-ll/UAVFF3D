@@ -1,0 +1,17 @@
+protocols:
+  - frozen_linear
+  - frozen_decoder
+  - finetune_1pct
+  - finetune_5pct
+  - finetune_10pct
+  - full_finetune
+metrics:
+  - mIoU
+  - macro_mIoU
+  - mean_class_accuracy
+  - overall_accuracy
+  - head_medium_tail_iou
+  - confidence_bucket_iou
+splits:
+  cross_city: true
+  cross_region: true

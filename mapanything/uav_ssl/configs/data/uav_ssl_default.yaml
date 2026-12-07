@@ -1,0 +1,28 @@
+num_views: 5
+pointmap:
+  stride: 4
+  conf_min: 0.1
+  border: 2
+  depth_grad_max: null
+correspondence:
+  repr_thresh: 1.5
+  cycle_thresh: 2.0
+  depth_abs_thresh: 0.05
+  depth_rel_thresh: 0.02
+  lookup_radius: 1
+  reliable_weight_min: 0.05
+tracks:
+  min_edge_weight: 0.05
+  max_diameter: 0.15
+  max_center_dist: 0.12
+fusion:
+  singleton_conf_min: 0.5
+  include_singletons: true
+  trim_quantile: 0.9
+postprocess:
+  min_confidence: 0.0
+  min_support_count: 1
+  voxel_size: 0.0
+  max_points: null
+  normalize_scale: true
+  estimate_normals: true

@@ -1,0 +1,37 @@
+#!/bin/bash
+
+# Pi3 fine-tuning with absolute cam2world rotation supervision.
+# Assumes the dataset world frames are already z-up / ground-aligned.
+
+NUM_GPUS=$1
+
+export HYDRA_FULL_ERROR=1
+export NCCL_DEBUG=INFO
+module load cuda/12.4 nccl/2.18.3-cuda.12.1 nccl_efa/1.24.1-nccl.2.18.3-cuda.12.0 libfabric-aws/2.1.0amzn5.0 openmpi5/5.0.6
+
+export OMP_NUM_THREADS=24
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export FI_PROVIDER=efa
+export FI_EFA_USE_DEVICE_RDMA=1
+export FI_EFA_FORK_SAFE=1
+export FI_EFA_SET_CUDA_SYNC_MEMOPS=0
+export NCCL_BUFFSIZE=8388608
+export NCCL_P2P_NET_CHUNKSIZE=524288
+
+torchrun --nproc_per_node ${NUM_GPUS} \
+    scripts/train.py \
+    machine=aws \
+    dataset=uavtrain_a3dall_518_many_ar_16ipg_2g \
+    dataset.num_workers=4 \
+    dataset.num_views=16 \
+    dataset.principal_point_centered=true \
+    loss=pi3_loss_absrot \
+    model=pi3 \
+    model.model_config.pretrained_model_name_or_path="./checkpoints/pi3" \
+    train_params=pi3_finetune \
+    train_params.epochs=10 \
+    train_params.warmup_epochs=1 \
+    train_params.accum_iter=8 \
+    train_params.keep_freq=20 \
+    train_params.max_num_of_imgs_per_gpu=16 \
+    hydra.run.dir='${root_experiments_dir}/mapanything/training/pi3_finetuning_absrot'
