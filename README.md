@@ -106,7 +106,9 @@ Use `--methods` to select methods, `--dataset` to select one dataset (default: a
 
 ## Attribution and license
 
-Retain [LICENSE](LICENSE), upstream copyright notices, and third-party licenses when redistributing. Base weights and source datasets have their own terms. This framework builds on MapAnything (Meta Platforms, Inc. and affiliates).
+- **Code:** [Apache License 2.0](LICENSE). This framework builds on MapAnything; retain upstream copyright notices and [NOTICE](NOTICE).
+- **Released UAVFF3D-Real and derived UAVFF3D-Syn data:** [CC BY-NC 4.0](LICENSE-DATA.md), allowing sharing and adaptation for noncommercial purposes with attribution and an indication of changes.
+- **Original assets, external datasets, and model checkpoints:** their respective release terms apply. Original meshes, textures, full-resolution UAV images, and raw LiDAR point clouds are not redistributed.
 
 ## Citation
 

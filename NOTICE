@@ -7,5 +7,7 @@ The training and evaluation framework builds on MapAnything,
 Copyright (c) Meta Platforms, Inc. and affiliates.
 Upstream copyright notices and third-party licenses are retained in source files.
 
-Dataset files, 3D assets, and pretrained/adapted checkpoints may have different
-licenses from the source code. Consult their release terms before redistribution.
+Released UAVFF3D-Real and derived UAVFF3D-Syn benchmark data are licensed
+under CC BY-NC 4.0; see LICENSE-DATA.md. This data license does not replace
+the Apache 2.0 source-code license or the terms for original assets,
+external datasets, and pretrained/adapted model checkpoints.

@@ -48,3 +48,9 @@ Image, camera, and depth stems must match. BlendedMVS-style camera text files co
 Use the released metadata and test splits for comparable evaluation. Split files include `metadata/train/UAVFF3D-Real_scene_list_train.npy`, the corresponding `.txt`, and `UAVFF3D-Real_scene_hfov_train.json`, with equivalent validation/test files where applicable. Covisibility metadata supports the multi-view random-walk sampler.
 
 The in-repository [data processing tools](../data_processing/README.md) provide WAI conversion, depth reprojection/covisibility processing, metadata aggregation, and visualization utilities.
+
+## Dataset license
+
+The released UAVFF3D-Real training and test splits and the derived UAVFF3D-Syn benchmark data use [CC BY-NC 4.0](../LICENSE-DATA.md). Provide attribution, link to the license, and identify modifications when sharing or adapting the data for noncommercial use. This covers the distributed RGB images, cameras, depth maps, validity masks, and annotations.
+
+Original full-resolution UAV imagery, raw LiDAR point clouds, source meshes, and textures are not redistributed. Original asset licenses and purchase terms remain applicable. External datasets and model weights retain their own release terms.
