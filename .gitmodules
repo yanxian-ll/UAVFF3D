@@ -1,0 +1,6 @@
+[submodule "third_party/AnyCalib"]
+	path = third_party/AnyCalib
+	url = https://github.com/javrtg/AnyCalib.git
+[submodule "third_party/vggt-omega"]
+	path = third_party/vggt-omega
+	url = https://github.com/facebookresearch/vggt-omega.git
