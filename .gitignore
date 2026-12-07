@@ -197,3 +197,22 @@ paper_updated.tex
 bash_scripts/benchmark/uav_slam/
 
 /third_party/depth-anything-3/
+
+# Local experiment outputs and reconstruction artifacts
+/results/
+/runs/
+/logs/
+/artifacts/
+/evaluation_outputs/
+/benchmark_results/
+/tmp/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.rrd
+*.ply
+
+# Locally installed third-party repositories
+/third_party/
